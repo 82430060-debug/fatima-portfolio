@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatima Al Moussawi | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#58cc02;
+  --green-dark:#46a302;
+  --navy:#243044;
+  --cream:#f7fbeF;
+  --white:#ffffff;
+  --muted:#718096;
+  --yellow:#ffc800;
+  --blue:#38b6ff;
+  --coral:#ff8b7b;
+  --border:#e6eddf;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);
+  color:var(--navy);
+  line-height:1.7;
+}
+
+a{text-decoration:none;color:inherit}
+.container{width:min(1080px,90%);margin:auto}
+
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(247,251,239,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--border);
+}
+
+nav{
+  min-height:76px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;
+}
+
+.logo{font-size:22px;font-weight:900;color:var(--green-dark)}
+.logo span{color:var(--navy)}
+
+.nav-links{
+  display:flex;gap:20px;list-style:none;
+  font-size:13px;font-weight:800;color:#667085;
+}
+
+.nav-links a:hover{color:var(--green-dark)}
+
+.hero{padding:85px 0 75px}
+
+.hero-card{
+  background:var(--white);
+  border:2px solid var(--border);
+  border-radius:30px;
+  padding:55px;
+  box-shadow:0 8px 0 #e4ebdc;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-card:after{
+  content:"✦";
+  position:absolute;right:45px;top:25px;
+  font-size:100px;color:#e9f8dc;
+  transform:rotate(15deg);
+}
+
+.eyebrow{
+  display:inline-block;
+  background:#e9f9dc;color:var(--green-dark);
+  border-radius:30px;padding:7px 15px;
+  font-size:12px;font-weight:900;
+  margin-bottom:22px;
+}
+
+h1{
+  font-size:clamp(42px,7vw,72px);
+  line-height:1.08;font-weight:900;
+  letter-spacing:-2px;position:relative;z-index:1;
+}
+
+h1 span{color:var(--green-dark)}
+
+.hero-description{
+  max-width:650px;color:var(--muted);
+  margin-top:22px;font-size:16px;
+}
+
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+
+.btn{
+  display:inline-block;padding:13px 23px;
+  border-radius:15px;font-size:14px;
+  font-weight:900;transition:.2s;
+  border:2px solid transparent;
+}
+
+.btn-primary{
+  background:var(--green);color:white;
+  box-shadow:0 5px 0 var(--green-dark);
+}
+
+.btn-secondary{
+  background:white;border-color:var(--border);
+  box-shadow:0 4px 0 var(--border);
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+section{padding:65px 0}
+
+.section-top{margin-bottom:27px}
+
+.section-label{
+  color:var(--green-dark);
+  font-size:12px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+
+.section-title{
+  font-size:clamp(28px,4vw,39px);
+  font-weight:900;line-height:1.2;
+  margin-top:5px;
+}
+
+.about-card{
+  background:white;border:2px solid var(--border);
+  border-radius:25px;padding:30px;
+  box-shadow:0 6px 0 var(--border);
+}
+
+.about-card p{color:var(--muted);font-size:15px}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:24px;
+}
+
+.stat{
+  padding:20px 12px;text-align:center;
+  border-radius:20px;background:#effbe7;
+}
+
+.stat:nth-child(2){background:#fff7d6}
+.stat:nth-child(3){background:#e8f6ff}
+
+.stat strong{
+  display:block;font-size:27px;font-weight:900;
+  color:var(--green-dark);
+}
+
+.stat span{font-size:12px;font-weight:800;color:var(--muted)}
+
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.card{
+  background:white;border:2px solid var(--border);
+  border-radius:24px;padding:25px;
+  box-shadow:0 6px 0 var(--border);
+  transition:.2s;
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card-icon{
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;
+  font-size:24px;margin-bottom:15px;
+  background:#eaf9df;
+}
+
+.card:nth-child(2) .card-icon{background:#fff4cc}
+.card:nth-child(3) .card-icon{background:#e5f5ff}
+.card:nth-child(4) .card-icon{background:#ffebe6}
+
+.card h3{font-size:18px;font-weight:900;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+
+.tag{
+  background:#f0f5eb;border-radius:20px;
+  padding:5px 11px;font-size:11px;
+  font-weight:800;color:#57734a;
+}
+
+.skill-group{
+  background:white;border:2px solid var(--border);
+  border-radius:22px;padding:24px;
+  box-shadow:0 5px 0 var(--border);
+}
+
+.skill-group h3{font-size:17px;font-weight:900;margin-bottom:15px}
+
+.skill{
+  display:inline-block;padding:9px 14px;
+  border-radius:12px;margin:4px;
+  background:#eaf9df;color:#477e20;
+  font-size:12px;font-weight:900;
+}
+
+.skill.blue{background:#e7f5ff;color:#2677a5}
+.skill.yellow{background:#fff6d8;color:#987300}
+.skill.pink{background:#ffebe6;color:#b45b4d}
+
+.timeline{
+  display:grid;gap:17px;
+}
+
+.education-card{
+  background:white;border:2px solid var(--border);
+  border-radius:22px;padding:25px;
+  box-shadow:0 5px 0 var(--border);
+}
+
+.education-card h3{font-size:18px;font-weight:900}
+.education-card .date{color:var(--green-dark);font-size:12px;font-weight:900}
+.education-card p{color:var(--muted);font-size:13px;margin-top:8px}
+
+.doc-list{display:grid;gap:13px}
+
+.doc{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;background:white;
+  border:2px solid var(--border);border-radius:17px;
+  padding:16px 19px;font-size:14px;font-weight:900;
+  box-shadow:0 4px 0 var(--border);
+  transition:.2s;
+}
+
+.doc:hover{transform:translateY(-3px);border-color:var(--green)}
+
+.doc small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.doc .arrow{color:var(--green-dark);font-size:20px}
+
+.sample{
+  background:white;border:2px solid var(--border);
+  border-radius:23px;padding:27px;
+  box-shadow:0 5px 0 var(--border);
+}
+
+.sample h3{font-weight:900;margin-bottom:12px}
+.sample p{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+.contact{
+  background:var(--navy);color:white;
+  border-radius:28px;padding:40px;
+  box-shadow:0 7px 0 #172235;
+}
+
+.contact p{color:#c5ceda;margin-top:10px;font-size:14px}
+.contact .section-label{color:#9de56a}
+.contact .section-title{color:white}
+
+footer{text-align:center;padding:35px 0;color:var(--muted);font-size:12px}
+
+@media(max-width:700px){
+  nav{align-items:flex-start;padding:17px 0;flex-direction:column}
+  .nav-links{gap:13px;flex-wrap:wrap;font-size:11px}
+  .hero-card{padding:30px 23px}
+  .hero{padding:45px 0}
+  .grid,.stats{grid-template-columns:1fr}
+  section{padding:45px 0}
+  .contact{padding:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">FATIMA<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#documents">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="container">
+<section class="hero" id="home">
+  <div class="hero-card">
+    <div class="eyebrow">✦ Welcome to my portfolio</div>
+    <h1>Hi, I'm<br><span>Fatima!</span></h1>
+    <p class="hero-description">
+      Computer Science Student | Aspiring AI & Machine Learning Engineer.
+      I enjoy solving problems, exploring intelligent technologies,
+      and turning ideas into practical solutions.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">Explore my work ↗</a>
+      <a href="#documents" class="btn btn-secondary">My documents</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="about">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">A little introduction</div>
+    <h2 class="section-title">Get to know me 👋</h2>
+  </div>
+
+  <div class="about-card">
+    <p>
+      I am a senior Computer Science student at the Lebanese International
+      University, expected to graduate in 2027. I approach my academic work
+      with discipline, attention to detail, and a strong commitment to high
+      standards.
+
+      <br><br>
+
+      My main interests include Artificial Intelligence, Machine Learning,
+      and AI Automation. I enjoy understanding how technologies work,
+      exploring technical challenges, and developing practical solutions.
+      I also value sharing knowledge and helping others understand
+      challenging concepts.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>3.8/4.0</strong>
+        <span>Rounded GPA</span>
+      </div>
+      <div class="stat">
+        <strong>4</strong>
+        <span>Consecutive Dean's Honor List semesters</span>
+      </div>
+      <div class="stat">
+        <strong>2027</strong>
+        <span>Expected graduation</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">Learning by doing</div>
+    <h2 class="section-title">Projects & Experience 🚀</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h3>Student Inquiry Automation</h3>
+      <p>
+        An AI-powered workflow developed for a university orientation
+        project. It collects student information and questions, structures
+        input for an AI agent, generates responses, and records inquiries
+        in Airtable.
+      </p>
+      <div class="tags">
+        <span class="tag">AI Automation</span>
+        <span class="tag">n8n</span>
+        <span class="tag">Airtable</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Machine Learning Project</h3>
+      <p>
+        An ongoing academic project applying machine learning concepts
+        to a dataset, including data exploration, preprocessing,
+        model development, and evaluation.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Data Analysis</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>Training Center Suite – QA Practice</h3>
+      <p>
+        Practical software testing experience involving examination
+        of application features, identifying issues, and evaluating
+        expected behavior.
+      </p>
+      <div class="tags">
+        <span class="tag">Quality Assurance</span>
+        <span class="tag">Software Testing</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>Academic Coursework</h3>
+      <p>
+        University coursework and practical exercises involving
+        programming, databases, software development, and
+        problem-solving.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">My toolkit</div>
+    <h2 class="section-title">Skills I'm building 🧩</h2>
+  </div>
+
+  <div class="grid">
+    <div class="skill-group">
+      <h3>💻 Programming & Development</h3>
+      <span class="skill">Python</span>
+      <span class="skill">SQL</span>
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">Flutter</span>
+    </div>
+
+    <div class="skill-group">
+      <h3>🧠 AI & Data</h3>
+      <span class="skill blue">Machine Learning</span>
+      <span class="skill blue">Data Analysis</span>
+      <span class="skill blue">AI Automation</span>
+      <span class="skill blue">n8n</span>
+    </div>
+
+    <div class="skill-group">
+      <h3>🛠️ Tools & Platforms</h3>
+      <span class="skill yellow">Git</span>
+      <span class="skill yellow">GitHub</span>
+      <span class="skill yellow">Airtable</span>
+      <span class="skill yellow">Google Colab</span>
+      <span class="skill yellow">VS Code</span>
+    </div>
+
+    <div class="skill-group">
+      <h3>⭐ Professional Skills</h3>
+      <span class="skill pink">Analytical Thinking</span>
+      <span class="skill pink">Problem-Solving</span>
+      <span class="skill pink">Attention to Detail</span>
+      <span class="skill pink">Communication</span>
+      <span class="skill pink">Research</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="education">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">My journey</div>
+    <h2 class="section-title">Education 🎓</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="education-card">
+      <div class="section-label">2023 – 2027 · Expected</div>
+      <h3>Lebanese International University</h3>
+      <p>
+        Bachelor of Science in Computer Science.<br>
+        GPA: 3.8/4.0 (rounded from 3.79).<br>
+        Four consecutive Dean's Honor List semesters.
+      </p>
+    </div>
+
+    <div class="education-card">
+      <div class="section-label">Lebanese Baccalaureate</div>
+      <h3>Mabarrat-Imam Jawad School</h3>
+      <p>
+        Life Sciences – Final Grade: 18.72/20.<br>
+        Ranked 16th nationally and 8th in the Bekaa.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="documents">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">Proof of progress</div>
+    <h2 class="section-title">Certificates & Documents 🏅</h2>
+  </div>
+
+  <div class="doc-list">
+
+    <a class="doc" href="assets/Fatima_Moussawi_CV.pdf" target="_blank">
+      <div>📄 Curriculum Vitae<small>Academic and professional profile</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/Fatima_Moussawi_Cover_Letter.docx" target="_blank">
+      <div>✉️ Sample Cover Letter<small>Computer Science Teaching Assistant – Practice</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/deans-honor-list.jpg" target="_blank">
+      <div>🏆 Dean's Honor List<small>Lebanese International University</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/apply-ai-customer-reviews.jpg" target="_blank">
+      <div>🤖 Apply AI: Analyze Customer Reviews<small>Certificate</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/ethical-hackers-webinar.jpg" target="_blank">
+      <div>🔐 Inside the Mind of Ethical Hackers<small>Security webinar</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/web-security-seminar.png" target="_blank">
+      <div>🌐 Web Security Seminar<small>Certificate</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/ccna-introduction-to-networks.jpg" target="_blank">
+      <div>🌍 CCNA: Introduction to Networks<small>Cisco Networking Academy badge</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/ccna-introduction-to-networks-certificate.jpg" target="_blank">
+      <div>📘 CCNA: Introduction to Networks<small>Cisco Networking Academy certificate</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="doc" href="assets/learn-a-thon-2025-badge.png" target="_blank">
+      <div>🎯 Learn-A-Thon 2025<small>Cisco Networking Academy</small></div>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
+</div>
+</section>
+
+<section id="writing">
+<div class="container">
+  <div class="section-top">
+    <div class="section-label">Communication</div>
+    <h2 class="section-title">Writing Sample ✍️</h2>
+  </div>
+
+  <div class="sample">
+    <h3>Interview Follow-Up Message</h3>
+    <p><strong>Subject:</strong> Thank You for the Interview – Computer Science Teaching Assistant</p>
+    <p>Dear Hiring Manager,</p>
+    <p>
+      Thank you for taking the time to meet with me and discuss the
+      Computer Science Teaching Assistant position. I appreciated
+      the opportunity to learn more about the role and the importance
+      of supporting students as they develop their technical knowledge
+      and problem-solving skills.
+    </p>
+    <p>
+      Our discussion strengthened my interest in this opportunity.
+      As a senior Computer Science student, I have developed strong
+      analytical and problem-solving skills, and I enjoy explaining
+      concepts and helping others understand challenging topics.
+      I would welcome the opportunity to contribute to a supportive
+      learning environment while continuing to develop my own
+      academic and professional skills.
+    </p>
+    <p>
+      Thank you again for your time and consideration. I appreciate
+      the opportunity to take part in this interview practice and
+      learn more about the responsibilities of the position.
+    </p>
+    <p>Best regards,<br>Fatima Al Moussawi</p>
+    <p><em>This is a hypothetical professional writing sample prepared for ENGL251. It does not represent an actual job interview or application.</em></p>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+  <div class="contact">
+    <div class="section-label">Let's connect</div>
+    <h2 class="section-title">Have an opportunity in mind? 💚</h2>
+    <p>
+      Interested in academic opportunities, internships,
+      AI-related projects, or professional collaboration?
+      I'd be glad to connect.
+    </p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="mailto:YOUR_EMAIL@example.com">Email me</a>
+      <a class="btn btn-secondary" href="YOUR_LINKEDIN_URL" target="_blank">LinkedIn ↗</a>
+      <a class="btn btn-secondary" href="YOUR_GITHUB_URL" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  Made with curiosity & determination 💚
+  <br>© 2026 Fatima Al Moussawi
+</footer>
+
+</body>
+</html>
